@@ -1,0 +1,92 @@
+{
+  "name": "zkaegis-sdk",
+  "version": "0.1.0",
+  "description": "ZKAegis SDK - Privacy Layer for Web3 on Solana with ZK STARK proofs and AI Agent Network",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "require": "./dist/index.js",
+      "import": "./dist/index.mjs",
+      "types": "./dist/index.d.ts"
+    },
+    "./react": {
+      "require": "./dist/react.js",
+      "import": "./dist/react.mjs",
+      "types": "./dist/react.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "docs": "typedoc --out docs/api src/index.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "zkaegis",
+    "zk-stark",
+    "zero-knowledge",
+    "privacy",
+    "web3",
+    "solana",
+    "blockchain",
+    "ai-agents",
+    "mixer",
+    "private-transactions"
+  ],
+  "author": "ZKAegis Team",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZK-Aegis/zkaegis-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ZK-Aegis/zkaegis-sdk/issues"
+  },
+  "homepage": "https://zkaegis.io",
+  "dependencies": {
+    "@solana/web3.js": "^1.95.8",
+    "@solana/spl-token": "^0.4.9",
+    "bs58": "^6.0.0",
+    "tweetnacl": "^1.0.3",
+    "ed2curve": "^0.3.0",
+    "tiny-emitter": "^2.1.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@typescript-eslint/eslint-plugin": "^8.18.2",
+    "@typescript-eslint/parser": "^8.18.2",
+    "eslint": "^9.17.0",
+    "tsup": "^8.3.5",
+    "typedoc": "^0.26.11",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "@tanstack/react-query": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "@tanstack/react-query": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

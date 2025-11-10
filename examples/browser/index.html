@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZKAegis SDK - Browser Example</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background: #0a0a0a;
+      color: #ffffff;
+    }
+    button {
+      background: #ffffff;
+      color: #000000;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 8px 8px 8px 0;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .output {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 20px;
+      font-family: monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .status {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+    .status.success { background: #22c55e; color: #000; }
+    .status.error { background: #ef4444; color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>🔐 ZKAegis SDK - Browser Example</h1>
+  <p>Demonstrate privacy features using ZKAegis SDK</p>
+
+  <div>
+    <h2>Network Status</h2>
+    <button onclick="checkHealth()">Check Network Health</button>
+    <span id="health-status"></span>
+  </div>
+
+  <div>
+    <h2>ZK Proof Generation</h2>
+    <button onclick="generateProof()">Generate ZK Proof</button>
+    <button onclick="showProofs()">Show All Proofs</button>
+  </div>
+
+  <div>
+    <h2>Privacy Mixer</h2>
+    <button onclick="showPools()">Show Pools</button>
+    <button onclick="startMix()">Start Mix</button>
+  </div>
+
+  <div>
+    <h2>Analytics</h2>
+    <button onclick="showMetrics()">Show Privacy Metrics</button>
+  </div>
+
+  <div class="output" id="output">Output will appear here...</div>
+
+  <script type="module">
+    import { ZKAegisSDK } from './zkaegis-sdk.mjs';
+
+    window.sdk = new ZKAegisSDK({
+      network: 'devnet',
+      enableAnalytics: true
+    });
+
+    window.sdk.on('proof:generated', (event) => {
+      log('📝 Event: Proof generated', event.data);
+    });
+
+    window.sdk.on('mix:started', (event) => {
+      log('🔀 Event: Mix started', event.data);
+    });
+
+    function log(message, data) {
+      const output = document.getElementById('output');
+      const timestamp = new Date().toLocaleTimeString();
+      output.textContent = `[${timestamp}] ${message}\n${data ? JSON.stringify(data, null, 2) : ''}\n\n${output.textContent}`;
+    }
+
+    window.checkHealth = async () => {
+      const healthy = await window.sdk.healthCheck();
+      const statusEl = document.getElementById('health-status');
+      statusEl.className = `status ${healthy ? 'success' : 'error'}`;
+      statusEl.textContent = healthy ? 'Healthy' : 'Unhealthy';
+      log('Health check:', { healthy, network: window.sdk.getConfig().network });
+    };
+
+    window.generateProof = async () => {
+      const proof = await window.sdk.zkProof.generate({
+        amount: Math.random() * 5 + 0.5,
+        recipient: 'HN7cABqLq46Es1jh92dQQisAq662SmxELLLsHHe4YWrH'
+      });
+      log('Generated proof:', proof);
+    };
+
+    window.showProofs = () => {
+      const proofs = window.sdk.zkProof.getAllProofs();
+      log(`Total proofs: ${proofs.length}`, proofs);
+    };
+
+    window.showPools = () => {
+      const pools = window.sdk.mixer.getPools();
+      log('Available pools:', pools);
+    };
+
+    window.startMix = async () => {
+      const mix = await window.sdk.mixer.startMix({
+        amount: 1.0,
+        poolId: 'pool_a',
+        delay: '6h',
+        withdrawalAddress: 'HN7cABqLq46Es1jh92dQQisAq662SmxELLLsHHe4YWrH'
+      });
+      log('Started mix:', mix);
+    };
+
+    window.showMetrics = () => {
+      const metrics = window.sdk.analytics.getMetrics();
+      log('Privacy metrics:', metrics);
+    };
+
+    log('ZKAegis SDK initialized', { version: window.sdk.getVersion() });
+  </script>
+</body>
+</html>
